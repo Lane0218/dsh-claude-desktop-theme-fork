@@ -38,28 +38,6 @@ html[data-dsh-ccd-style="true"] .ZogL4G_trigger:not([data-collapsed="true"]) .Zo
 }
 
 /* Keep the feedback action outside the host's account button. */
-html[data-dsh-ccd-style="true"] :has(> [data-ccd-plugin-feedback]) {
-  position: relative;
-}
-
-html[data-dsh-ccd-style="true"] .ZogL4G_trigger:not([data-collapsed="true"]):has(+ [data-ccd-plugin-feedback]) {
-  width: fit-content;
-  max-width: calc(100% - 38px);
-  flex: 0 1 auto;
-  min-width: 0;
-  margin-inline-end: auto;
-}
-
-html[data-dsh-ccd-style="true"] .ZogL4G_trigger:not([data-collapsed="true"]):has(+ [data-ccd-plugin-feedback]) .ZogL4G_label {
-  flex: 0 1 auto;
-  width: auto;
-  min-width: 0;
-}
-
-html[data-dsh-ccd-style="true"] .ZogL4G_trigger:not([data-collapsed="true"]):has(+ [data-ccd-plugin-feedback])::after {
-  margin-inline-start: 8px;
-}
-
 html[data-dsh-ccd-style="true"] [data-ccd-plugin-feedback] {
   position: absolute;
   inset-inline-end: 6px;
@@ -159,12 +137,6 @@ html[data-dsh-ccd-style="true"] [data-ccd-account-menu] [role="menuitem"]:focus-
 
 /* Row cells are wrapped by the primitive; the last group reads as its own
    block, which is where the reference draws its final hairline. */
-html[data-dsh-ccd-style="true"] [data-ccd-account-menu] div:has(> [role="menuitem"]):last-child {
-  margin-top: 4px;
-  padding-top: 4px;
-  border-top: 0.5px solid var(--ccd-border-soft);
-}
-
 /* Sign out is the one row whose icon does not come from the product icon set:
    ui-settings-account inlines it from a 14-unit artwork (`LogoutIcon`,
    `viewBox="0 0 14 14"`, fill-only) that fills its whole canvas, while Settings
@@ -482,10 +454,6 @@ html[data-dsh-ccd-style="true"] [data-ccd-account-more-menu]
 }
 
 /* With theme controls available, the name and controls share one header. */
-html[data-dsh-ccd-style="true"] [data-ccd-account-menu]:has([data-ccd-account-theme])::before {
-  display: none;
-}
-
 html[data-dsh-ccd-style="true"] [data-ccd-account-theme] {
   display: flex;
   align-items: center;

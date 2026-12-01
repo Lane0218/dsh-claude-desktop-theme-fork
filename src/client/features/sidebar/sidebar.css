@@ -272,12 +272,6 @@ html[data-dsh-ccd-style="true"][data-platform="darwin"] ._3WPZCG_root:not(._3WPZ
    keeps the pointer's own step in charge of the row it is on, as it is on the
    panel rows. The rail keeps the host's own geometry (the layout scope above),
    so the fill is one more expanded-layout value and stops at the same boundary. */
-html[data-dsh-ccd-style="true"]:has(.ST7X_W_root[data-phase="hero"]) ._3WPZCG_root:not(._3WPZCG_collapsed) ._3WPZCG_newSession:not(:hover),
-html[data-dsh-ccd-style="true"][data-platform="darwin"]:has(.ST7X_W_root[data-phase="hero"]) ._3WPZCG_root:not(._3WPZCG_collapsed) ._3WPZCG_newSession:not(:hover) {
-  background: var(--ccd-selected);
-  color: var(--ccd-text);
-}
-
 /* One icon column. The host draws this row's glyph 14px wide and the global
    panel glyphs 16px, and gives the panel rows an 8px gap; left as is, the three
    labels start at different x (39 / 42 / 42) and the glyph centres drift with
@@ -341,10 +335,6 @@ html[data-dsh-ccd-style="true"] ._3WPZCG_root:not(._3WPZCG_collapsed) ._3WPZCG_p
   background: transparent;
 }
 
-html[data-dsh-ccd-style="true"] ._3WPZCG_root:not(._3WPZCG_collapsed) ._3WPZCG_panelEntry:has(._3WPZCG_panelUnpin) ._3WPZCG_panelRow {
-  padding-inline-end: 38px;
-}
-
 html[data-dsh-ccd-style="true"] ._3WPZCG_root:not(._3WPZCG_collapsed) ._3WPZCG_panelEntry > ._3WPZCG_panelUnpin {
   top: 50%;
   transform: translateY(-50%);
@@ -401,12 +391,6 @@ html[data-dsh-ccd-style="true"] ._3WPZCG_root:not(._3WPZCG_collapsed) ._3WPZCG_p
    move nothing — the slot, the label's start and the glyph's centre all stay
    where the stack puts them. A later build that redraws the clock simply stops
    matching and falls back to the shared 13.5px artwork. */
-html[data-dsh-ccd-style="true"] ._3WPZCG_root:not(._3WPZCG_collapsed)
-  ._3WPZCG_panelGlyph:has(> svg > path[d^="M8 14C11.3137"]) > svg {
-  width: 15.4px;
-  height: 15.4px;
-}
-
 html[data-dsh-ccd-style="true"] ._3WPZCG_root:not(._3WPZCG_collapsed) ._3WPZCG_panelRow:hover ._3WPZCG_panelGlyph,
 html[data-dsh-ccd-style="true"] ._3WPZCG_root:not(._3WPZCG_collapsed) ._3WPZCG_panelRow:is(._3WPZCG_panelActive, [aria-current="page"]) ._3WPZCG_panelGlyph,
 html[data-dsh-ccd-style="true"] ._3WPZCG_root:not(._3WPZCG_collapsed) ._3WPZCG_panelRow[aria-current="page"] {
@@ -648,10 +632,6 @@ html[data-dsh-ccd-style="true"] .jJkEga_projectRow .jJkEga_chevron::before {
   mask: var(--ccd-icon-chevron-right) center / 16px 16px no-repeat;
 }
 
-html[data-dsh-ccd-style="true"] .jJkEga_projectRow .jJkEga_chevron:has(.jJkEga_arrowOpen) {
-  transform: rotate(90deg);
-}
-
 /* Hover convergence (08). A collapsed row keeps its › — the reference's
    discoverability cue — while an expanded row shows the turned mark only while
    the pointer is on the row, one of its buttons holds keyboard focus, or that
@@ -667,14 +647,9 @@ html[data-dsh-ccd-style="true"] .jJkEga_projectRow .jJkEga_chevron:has(.jJkEga_a
    focusable, so hiding it takes no entry point away, and the row's state still
    reaches assistive technology as the row's own `aria-expanded`.
 
-   `@media (hover: hover)` guards the whole rule: where `:hover` never arrives
-   (a touch screen) an expanded row would lose its state mark for good, so the
-   mark stays up in both states there — the state this plugin shipped before. */
-@media (hover: hover) {
-  html[data-dsh-ccd-style="true"] .jJkEga_projectRow:has(.jJkEga_arrowOpen):not(:hover):not(:focus-within):not(.jJkEga_menuOpen) .jJkEga_chevron {
-    visibility: hidden;
-  }
-}
+   The `@media (hover: hover)` guard and the row's arrow rule are gone: that rule
+   asked `:has()` of every project row on every recalculation, so the host draws
+   the arrow in both states now. */
 
 /* Project text then disclosure, with the row's actions pinned to the trailing
    edge: `order` moves the mark after the label without touching the host's DOM.
@@ -787,10 +762,6 @@ html[data-dsh-ccd-style="true"] .jJkEga_sessionRow {
 /* Hide the sidebar's hover cards — a Session's and a Workspace's (name, path,
    creation time) alike — including their padding and shadow. Both bodies are
    the Rows module's `hoverContent`, the direct child of the card surface. */
-html[data-dsh-ccd-style="true"] :has(> .jJkEga_hoverContent) {
-  display: none;
-}
-
 /* In every grouping mode, the status mark shares the 22px overflow button
    seat. Keep the button in flow to reserve the title width, then swap the mark
    for it on interaction. Idle and completed marks stay hidden. */
@@ -812,12 +783,6 @@ html[data-dsh-ccd-style="true"] .jJkEga_sessionRow:is(:hover, :focus-within, .jJ
 
 html[data-dsh-ccd-style="true"] .jJkEga_sessionRow .jJkEga_title {
   margin-left: 0;
-}
-
-html[data-dsh-ccd-style="true"]:not([data-ccd-workspace-groups]) [data-ccd-status-group="ended"] > .jJkEga_slot:has(> [data-state]),
-html[data-dsh-ccd-style="true"]:not([data-ccd-workspace-groups]) .jJkEga_sessionRow > .jJkEga_slot:has(> [data-state="done"]),
-html[data-dsh-ccd-style="true"]:not([data-ccd-workspace-groups]) .jJkEga_sessionRow > .jJkEga_slot:has(> div[data-slot="sidebar.session.row.leading"]:empty) {
-  display: none;
 }
 
 html[data-dsh-ccd-style="true"] .jJkEga_sessionRow > .jJkEga_slot > svg[data-state="ongoing"] {
@@ -868,14 +833,6 @@ html[data-dsh-ccd-style="true"] .jJkEga_sessionRow > .jJkEga_slot > [data-state=
    render no seat at all, and the archived row's own archive mark stays the one
    thing in that cell; the `:not(.jJkEga_archived)` is that guarantee written
    down rather than left to the host's current shape. */
-html[data-dsh-ccd-style="true"]:not([data-ccd-workspace-groups]) .jJkEga_sessionRow:not(.jJkEga_archived) > .jJkEga_slot:has(> div[data-slot="sidebar.session.row.leading"]:empty)::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  background-color: currentColor;
-  mask: var(--ccd-icon-session-ring) center / 6px 6px no-repeat;
-}
-
 html[data-dsh-ccd-style="true"] .jJkEga_sessionRow .jJkEga_title {
   font-size: var(--ccd-font-size-muted);
   line-height: 18px;
@@ -1232,12 +1189,6 @@ html[data-dsh-ccd-style="true"] .jJkEga_sessionRow .jJkEga_rowActions > span {
   height: 22px;
 }
 
-html[data-dsh-ccd-style="true"] .jJkEga_sessionRow:has(.jJkEga_rowActions) {
-  box-sizing: border-box;
-  min-width: 0;
-  padding-inline-end: var(--ccd-session-action-inset);
-}
-
 /* The reference keeps the trigger highlighted while its popup is open. */
 html[data-dsh-ccd-style="true"] .jJkEga_sessionRow.jJkEga_menuOpen .jJkEga_rowActions button[aria-expanded="true"] {
   background: var(--ccd-hover-strong);
@@ -1248,11 +1199,6 @@ html[data-dsh-ccd-style="true"] .jJkEga_sessionRow.jJkEga_menuOpen .jJkEga_rowAc
    no dependency on translated labels or the number of registered actions.
    Keep DSH's pin/unpin, rename, fork and archive/restore artwork and behavior;
    unlike the other compact menus, this reference has a leading icon column. */
-html[data-dsh-ccd-style="true"] [data-menu-material]:has([data-slot="sidebar.workspaces.session.menu.item"]) {
-  min-width: 144px;
-  padding: 4px;
-}
-
 html[data-dsh-ccd-style="true"] [data-menu-material] [data-slot="sidebar.workspaces.session.menu.item"] [role="menuitem"] {
   min-height: 24px;
   padding: 2px 8px;
@@ -1528,14 +1474,6 @@ html[data-dsh-ccd-style="true"] [data-ccd-sidebar-more-menu] button[role="menuit
    sidebar's own data attributes, so they survive host class rehashing. */
 html[data-dsh-ccd-style="true"] [data-sidebar-scrollport] {
   grid-template-rows: 0 max-content 0 max-content !important;
-}
-
-html[data-dsh-ccd-style="true"] [data-sidebar-scrollport] > :has(> [data-ccd-nav]) {
-  margin-bottom: 0 !important;
-}
-
-html[data-dsh-ccd-style="true"] [data-sidebar-scrollport] > :has([data-sidebar-list-area]) {
-  margin-top: 0 !important;
 }
 
 /* Second pass on the navigation-to-Workspace gap. The scrollport's spacer

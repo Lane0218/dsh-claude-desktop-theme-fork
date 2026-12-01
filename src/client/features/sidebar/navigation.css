@@ -76,7 +76,7 @@ html[data-dsh-ccd-style="true"] [data-ccd-nav]:is(:hover, :focus-visible) .icon-
 }
 
 /* Match the New Session row's selected state, including without hover. */
-html[data-dsh-ccd-style="true"]:has(.ST7X_W_root[data-phase="hero"]) ._3WPZCG_root:not(._3WPZCG_collapsed) [data-ccd-nav="newSession"] .icon-disc {
+html[data-dsh-ccd-style="true"][data-ccd-phase="hero"] ._3WPZCG_root:not(._3WPZCG_collapsed) [data-ccd-nav="newSession"] .icon-disc {
   opacity: 0;
 }
 

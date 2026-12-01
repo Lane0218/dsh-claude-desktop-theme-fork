@@ -231,10 +231,6 @@ html[data-dsh-ccd-style="true"] [data-ccd-plugin-part="manager-addMore"] {
 }
 /* Discover and its tabpanel stay in place, while their children share the page
    grid. This aligns native search/menus with tabs and Add without reparenting. */
-html[data-dsh-ccd-style="true"] [data-ccd-plugin-part="manager-tabPanel"]:has(> [data-plugin-tab="discover"]),
-html[data-dsh-ccd-style="true"] [data-plugin-tab="discover"]:not(:has([data-market-detail])) {
-  display: contents;
-}
 html[data-dsh-ccd-style="true"] [data-plugin-tab="discover"] { grid-column: 1 / -1; min-width: 0; }
 html[data-dsh-ccd-style="true"] [data-ccd-plugin-part="market-toolbar"] {
   grid-column: 2;
@@ -342,8 +338,6 @@ html[data-dsh-ccd-style="true"] :is([data-ccd-plugin-part="manager-card"], [data
 }
 /* A hovered row has a continuous rounded fill, without a separator cutting
    across its top or bottom edge. Its transparent border keeps rows stationary. */
-html[data-dsh-ccd-style="true"] :is([data-ccd-plugin-part="manager-cards"], [data-ccd-plugin-part="market-cards"]):has(> :first-child:hover) { border-top-color: transparent; }
-html[data-dsh-ccd-style="true"] :is([data-ccd-plugin-part="manager-card"], [data-ccd-plugin-part="market-card"]):has(+ :hover) { border-bottom-color: transparent; }
 html[data-dsh-ccd-style="true"] :is([data-ccd-plugin-part="manager-cardTitle"], [data-ccd-plugin-part="market-cardOpen"])::after { border-radius: 8px; }
 html[data-dsh-ccd-style="true"] [data-ccd-plugin-part="manager-cardHead"],
 html[data-dsh-ccd-style="true"] [data-ccd-plugin-part="market-card"] {
@@ -466,12 +460,6 @@ html[data-dsh-ccd-style="true"] [data-plugin-tab="discover"] > :not([data-ccd-pl
 /* rc22 owns one bounded scrolling body and measures a sticky header inside it.
    Keep that native driver (including its compact clone/inline geometry) intact;
    the older page's grid cannot also own the measured header's layout. */
-html[data-dsh-ccd-style="true"] [data-ccd-plugin-page]:has(> [data-plugin-body]) {
-  display: flex;
-  min-height: 0;
-  padding: 0;
-  overflow: hidden;
-}
 html[data-dsh-ccd-style="true"] [data-ccd-plugin-page] > [data-plugin-body] {
   flex: 1;
   min-height: 0;
@@ -489,9 +477,4 @@ html[data-dsh-ccd-style="true"] [data-plugin-body] [data-plugin-bar] [data-ccd-p
 }
 html[data-dsh-ccd-style="true"] [data-ccd-plugin-page="detail"] > [data-plugin-body] {
   padding-top: 47px;
-}
-html[data-dsh-ccd-style="true"] [data-ccd-plugin-page="more"]:has(> [data-plugin-body]) > [data-ccd-plugin-part="manager-moreHead"] {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 47px var(--ccd-management-page-inset) 0;
 }

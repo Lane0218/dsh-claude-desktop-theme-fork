@@ -74,12 +74,6 @@ html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] :is([data-disc
   min-height: 20px;
 }
 
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] :is(.Q2dzhW_root, [data-sample="bash"]):has(:is(.Q2dzhW_summary, .Q2dzhW_fileLink, .-gRAhq_summary):not(:empty)) :is(.Q2dzhW_leading, .Q2dzhW_sep, .-gRAhq_leading, .-gRAhq_sep),
-html[data-dsh-ccd-style="true"] [data-ccd-tool-group-kind="command"] :is(.Q2dzhW_root, [data-sample="bash"]):has(:is(.Q2dzhW_summary, .Q2dzhW_fileLink, .-gRAhq_summary):not(:empty)) :is(.Q2dzhW_title, .-gRAhq_title),
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] :is([data-tool="bash"], [data-tool="pwsh"], [data-sample="bash"]):has(:is(.Q2dzhW_summary, .-gRAhq_summary):not(:empty)) :is(.Q2dzhW_title, .-gRAhq_title) {
-  display: none;
-}
-
 html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] :is(.Q2dzhW_title, .Q2dzhW_summary, .Q2dzhW_fileLink, .-gRAhq_summary) {
   flex: 0 1 auto;
   font-size: var(--dsh-content-font-size, 14px);
@@ -108,17 +102,6 @@ html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] .Q2dzhW_fileLi
 html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool="skill"] > div:first-child > span:first-child,
 html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool="skill"] > div:first-child [data-shimmer-decoration] {
   display: none;
-}
-
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool="skill"] > div:first-child :is(span:has(+ [data-shimmer-decoration]), [data-shimmer-decoration] + span) {
-  flex: 0 1 auto;
-  font-size: var(--dsh-content-font-size, 14px);
-  line-height: 20px;
-}
-
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool="skill"] > div:first-child span:has(+ [data-shimmer-decoration]) {
-  flex: none;
-  margin-inline-end: 6px;
 }
 
 html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool="skill"][data-state="ok"] > div:first-child [data-shimmer-decoration] + span {
@@ -217,17 +200,6 @@ html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool="sc
   line-height: 20px;
 }
 
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool="schedule_create"]:has(> button[aria-label]) > div:first-of-type::after {
-  content: '';
-  flex: none;
-  width: 6px;
-  height: 6px;
-  margin-inline: 3px;
-  border-top: 1px solid currentColor;
-  border-right: 1px solid currentColor;
-  transform: rotate(45deg);
-}
-
 /* Expanded details use the host's real terminal/read primitives. Stable data
    hooks and direct children avoid introducing another build-specific hash. */
 html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] :is([data-terminal], [data-read], [data-search="paths"], [data-search="matches"]) {
@@ -279,10 +251,6 @@ html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-terminal
 }
 
 html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-command-text][data-ccd-command-source] {
-  display: none;
-}
-
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-terminal] span:has(+ [data-command-text][data-ccd-command-source]) {
   display: none;
 }
 
@@ -397,27 +365,8 @@ html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-read] > 
 
 /* The status reports the tool's returned window, not a paging control. The
    preview scrolls all returned lines; it never fetches or changes the file. */
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-read] > [data-code-block-banner] > div:last-child > span:not(:has(button)) {
-  display: none;
-}
-
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] :is([data-read][data-ccd-read-scroll] > [data-code-block-banner] + div, [data-search="paths"][data-ccd-read-scroll] > div + div, [data-ccd-skill-content], [class*="_root"]:has(> ul[class*="_list"]) > ul[class*="_list"], [class*="_ioCard"]) {
-  max-height: min(320px, 50vh);
-  overflow: auto;
-  overscroll-behavior: contain;
-  scrollbar-gutter: stable;
-  cursor: text;
-  scrollbar-width: auto;
-  scrollbar-color: auto;
-}
-
 html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-read][data-ccd-read-scroll] > div > button[aria-expanded="true"] {
   display: none;
-}
-
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] :is([data-read][data-ccd-read-scroll] > div, [data-search="paths"][data-ccd-read-scroll] > div + div, [data-ccd-skill-content], [class*="_root"]:has(> ul[class*="_list"]) > ul[class*="_list"], [class*="_ioCard"]):focus-visible {
-  outline: 1px solid var(--ccd-text-muted);
-  outline-offset: -2px;
 }
 
 html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] :is([data-terminal], [data-read], [data-search="paths"], [data-search="matches"]) button:focus-visible {
@@ -445,18 +394,7 @@ html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] :is([data-term
 
 /* Skill output uses the same numbered, scrollable source frame as file reads.
    Keep the host's original text node for React updates and restore on release. */
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool="skill"] section:has([data-ccd-skill-source]) {
-  margin: 6px 0 2px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  max-height: none;
-  overflow: visible;
-}
-
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool="skill"] section:has([data-ccd-skill-source]) > div:first-child:not([data-ccd-skill-content]),
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-ccd-skill-source] {
+html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-ccd-skill-source]{
   display: none;
 }
 
@@ -572,12 +510,6 @@ html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-search="
   font: inherit;
 }
 
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-search="matches"] > div + div:not(:has(> div)) {
-  padding: 8px 10px;
-  color: var(--ccd-text-secondary);
-  font: 13px/20px var(--ccd-font-ui);
-}
-
 html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-search="matches"] > div + div > div > div {
   padding: 0;
   white-space: pre-wrap;
@@ -618,62 +550,16 @@ html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-search="
 /* Structured ToolDetails results (agents, inspections and other tool records)
    use the same source surface. Match stable CSS-module local names and shape,
    since these roots have no dedicated data hook on captionless/empty cards. */
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool] [class*="_root"]:has(> :is(ul[class*="_list"], p[class*="_empty"])) {
-  margin: 6px 0 2px;
-  padding: 0;
-  border: 1px solid var(--ccd-border);
-  border-radius: 9px;
-  background: var(--ccd-card);
-  color: var(--ccd-text);
-  font: 13px/18px var(--ccd-font-code);
-  overflow: hidden;
-}
-
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool] [class*="_root"][data-caption]:has(> :is(ul[class*="_list"], p[class*="_empty"])) > div:first-child {
-  display: none;
-}
-
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool] [class*="_root"]:has(> :is(ul[class*="_list"], p[class*="_empty"])) > ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  max-height: min(320px, 50vh);
-  overflow: auto;
-  overscroll-behavior: contain;
-}
-
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool] [class*="_root"]:has(> :is(ul[class*="_list"], p[class*="_empty"])) > ul > li,
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool] [class*="_root"]:has(> :is(ul[class*="_list"], p[class*="_empty"])) > p {
-  margin: 0;
-  padding: 8px 10px;
-}
-
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool] [class*="_root"]:has(> :is(ul[class*="_list"], p[class*="_empty"])) dl {
-  margin-block: 6px 0;
-  font: inherit;
-}
-
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool] [class*="_root"]:has(> :is(ul[class*="_list"], p[class*="_empty"])) dt {
-  color: var(--ccd-text-secondary);
-}
-
 /* Job reads are completed tool calls with a historical process snapshot.
    Do not present that snapshot's info badge (or collapsed status summary) as a
    live indicator. Final success/error badges and exit/truncation text remain. */
 html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool="job_output"][data-state="ok"] [data-disclosure-row]:not([aria-expanded="true"]) [class*="_summary"],
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool="job_output"] li > [class*="_heading"] > :not([data-tone]),
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool="job_output"][data-state="ok"] li > [class*="_heading"]:has(> [data-tone="info"]) {
+html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool="job_output"] li > [class*="_heading"] > :not([data-tone]){
   display: none;
 }
 
 /* ToolDetails wraps a CodeBlock here. Flatten both layers so output shares
    the terminal's compact typography instead of nesting two unrelated cards. */
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool="job_output"] [class*="_root"]:has(> ul[class*="_list"]) {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
-
 html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool="job_output"] [class*="_root"] > ul[class*="_list"] > li {
   padding: 0;
 }
@@ -717,10 +603,6 @@ html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-tool="jo
    Keep approval, failure and stop controls native and visible. */
 html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"]:not([data-ccd-tool-group-member]) {
   animation: ccd-tool-enter 180ms ease-out both;
-}
-
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] :is([data-disclosure-row], [data-sample="bash"]):has([data-shimmer]):not([aria-expanded="true"]) {
-  color: var(--ccd-text-secondary);
 }
 
 html[data-dsh-ccd-style="true"] [data-ccd-tool-group-chevron],
@@ -1131,13 +1013,6 @@ html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-diff] > 
   border-top: 1px solid var(--ccd-border);
   border-start-start-radius: 9px;
   border-start-end-radius: 9px;
-}
-
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-diff] > div + div > :not([class*="_path"]):is(:last-child, :has(+ [class*="_path"])) {
-  padding-bottom: 5px;
-  border-bottom: 1px solid var(--ccd-border);
-  border-end-start-radius: 9px;
-  border-end-end-radius: 9px;
 }
 
 html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [data-diff] > div + div > [class*="_add"] {

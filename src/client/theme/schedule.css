@@ -36,9 +36,6 @@ html[data-dsh-ccd-style="true"] [data-ccd-schedule-part="new"] {
   background: var(--ccd-text-strong);
   color: var(--ccd-text-inverse);
 }
-html[data-dsh-ccd-style="true"] [data-ccd-schedule-part="new"] > span:has(svg) {
-  display: none;
-}
 html[data-dsh-ccd-style="true"] .ccd-schedule-toolbar {
   grid-column: 1;
   grid-row: 2;
@@ -311,17 +308,6 @@ html[data-dsh-ccd-style="true"] .ccd-schedule-template:is(:hover, :focus-visible
 /* Populated catalog: two outlined cards per row, as in the task reference.
    Match the native list structure rather than build-specific module hashes;
    the host button continues to own navigation and keyboard activation. */
-html[data-dsh-ccd-style="true"] [data-ccd-schedule-part="list"]:has(> ul > li) {
-  grid-row: 3;
-}
-html[data-dsh-ccd-style="true"] [data-ccd-schedule-part="list"] > ul:has(> li) {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
 html[data-dsh-ccd-style="true"] [data-ccd-schedule-part="list"] > ul > li {
   min-width: 0;
 }
@@ -375,9 +361,6 @@ html[data-dsh-ccd-style="true"] [data-ccd-schedule-part="list"] > ul > li > butt
   color: var(--ccd-text-muted);
   font-size: 13px;
   line-height: 20px;
-}
-html[data-dsh-ccd-style="true"] [data-ccd-schedule="mine"]:has([data-ccd-schedule-part="list"] > ul > li) .ccd-schedule-templates {
-  display: none;
 }
 @media (max-width: 850px) {
   html[data-dsh-ccd-style="true"] [data-ccd-schedule-part="list"] > ul {
@@ -606,10 +589,6 @@ html[data-dsh-ccd-style="true"] [data-ccd-schedule-part="search-tools"] {
 html[data-dsh-ccd-style="true"] [data-ccd-schedule-native] [data-ccd-schedule-part="search"] {
   position: static;
   flex: 1;
-}
-
-html[data-dsh-ccd-style="true"] [data-ccd-schedule-native] [data-ccd-schedule-part="list"]:has(> ul > li) {
-  grid-row: 4;
 }
 
 /* Both halves are native primary buttons; keep their shared fill and seam. */

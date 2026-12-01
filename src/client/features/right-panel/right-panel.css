@@ -792,10 +792,6 @@ html[data-dsh-ccd-style="true"][data-platform="darwin"]:not([data-fullscreen]) [
 
 /* DockKit gives each floating cell its own stacking context. Lift the tree's
    cell as well as its leaf, otherwise the later preview cell covers the tree. */
-html[data-dsh-ccd-style="true"] [data-sidebar-right-panel] [data-dockkit-host="float"]:has(> [data-ccd-pane-tree]) {
-  z-index: calc(var(--dsh-dockkit-float-layer, 60) + 1);
-}
-
 html[data-dsh-ccd-style="true"] [data-sidebar-right-panel] [data-ccd-pane] [data-dockkit-float-title] {
   min-width: 0;
   max-width: none;
@@ -861,12 +857,6 @@ html[data-dsh-ccd-style="true"] [data-ccd-pane-caption] > span:not([data-ccd-fil
 }
 html[data-dsh-ccd-style="true"] [data-ccd-pane-kind="terminal"] [data-ccd-pane-caption] {
   padding-left: 4px;
-}
-html[data-dsh-ccd-style="true"] [data-ccd-pane-chrome] [data-dockkit-float-title]:has(input) > :has(input) {
-  display: flex;
-}
-html[data-dsh-ccd-style="true"] [data-ccd-pane-chrome] [data-dockkit-float-title]:has(input) [data-ccd-pane-caption] {
-  display: none;
 }
 html[data-dsh-ccd-style="true"] [data-sidebar-right-panel] [data-ccd-pane-chrome] [data-dockkit-float-grip] button svg {
   width: 16px;
@@ -969,11 +959,6 @@ html[data-dsh-ccd-style="true"] [data-ccd-browser-toolbar][data-ccd-browser-addr
 html[data-dsh-ccd-style="true"] [data-ccd-browser-toolbar] > button {
   display: none;
 }
-html[data-dsh-ccd-style="true"] [data-ccd-browser-toolbar] > div:has(input) {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-}
 html[data-dsh-ccd-style="true"] [data-ccd-browser-toolbar] input {
   box-sizing: border-box;
   width: 100%;
@@ -1043,13 +1028,6 @@ html[data-dsh-ccd-style="true"] [data-ccd-files-search-icon] {
 html[data-dsh-ccd-style="true"] [data-ccd-files-search-icon] svg {
   width: 16px;
   height: 16px;
-}
-html[data-dsh-ccd-style="true"] [data-ccd-files-filter]:has([data-ccd-files-search-icon])::before {
-  display: none;
-}
-html[data-dsh-ccd-style="true"] [data-ccd-files-empty-mark]:has(svg) {
-  background: none;
-  mask: none;
 }
 html[data-dsh-ccd-style="true"] [data-ccd-files-empty-mark] svg {
   display: block;
@@ -1326,8 +1304,7 @@ html[data-dsh-ccd-style="true"] [data-ccd-preview-path] {
 }
 
 /* Match the file preview's wrap and renderer controls to the pane toolbar. */
-html[data-dsh-ccd-style="true"] [data-ccd-pane-kind="text"] :has(> [data-textpreview-path]) button,
-html[data-dsh-ccd-style="true"] [data-ccd-markdown-toggle] {
+html[data-dsh-ccd-style="true"] [data-ccd-markdown-toggle]{
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -1345,13 +1322,11 @@ html[data-dsh-ccd-style="true"] [data-ccd-markdown-toggle] {
   cursor: pointer;
 }
 
-html[data-dsh-ccd-style="true"] [data-ccd-pane-kind="text"] :has(> [data-textpreview-path]) button:is(:hover, :focus-visible),
-html[data-dsh-ccd-style="true"] [data-ccd-markdown-toggle]:is(:hover, :focus-visible) {
+html[data-dsh-ccd-style="true"] [data-ccd-markdown-toggle]:is(:hover, :focus-visible){
   background: var(--ccd-hover);
 }
 
-html[data-dsh-ccd-style="true"] [data-ccd-pane-kind="text"] :has(> [data-textpreview-path]) button svg,
-html[data-dsh-ccd-style="true"] [data-ccd-markdown-toggle] svg {
+html[data-dsh-ccd-style="true"] [data-ccd-markdown-toggle] svg{
   width: 16px;
   height: 16px;
 }
@@ -1389,8 +1364,7 @@ html[data-dsh-ccd-style="true"] [data-changes-review] [data-open-path] {
   background: transparent;
 }
 
-html[data-dsh-ccd-style="true"] [data-changes-review] [data-open-path]:has([data-open-path-more]) [data-open-path-open],
-html[data-dsh-ccd-style="true"] [data-changes-review] [data-open-path-more] svg {
+html[data-dsh-ccd-style="true"] [data-changes-review] [data-open-path-more] svg{
   display: none;
 }
 
