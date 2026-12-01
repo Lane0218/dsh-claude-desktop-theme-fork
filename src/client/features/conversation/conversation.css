@@ -35,7 +35,7 @@ html[data-dsh-ccd-style="true"] [data-turn-tail] [data-changed-files] {
 
   html[data-dsh-ccd-style="true"] .IzP3Va_userRow:is(:hover, :focus-within) [data-clock],
   html[data-dsh-ccd-style="true"] [data-turn-tail] [data-clock]:is(:hover, :focus-within),
-  html[data-dsh-ccd-style="true"] [data-chat-flow-kind="assistant-step"]:hover + [data-chat-flow-kind="turn-tail"] [data-clock] {
+  html[data-dsh-ccd-style="true"] [data-chat-flow-kind="assistant-step"]:has(.gKv1-q_body:hover) + [data-chat-flow-kind="turn-tail"] [data-clock] {
     opacity: 1;
     pointer-events: auto;
   }
@@ -77,7 +77,7 @@ html[data-dsh-ccd-style="true"] .ccd-running-star::before {
   mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4.709%2015.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0%2011.784l.055-.352.48-.321.686.06%201.52.103%202.278.158%201.652.097%202.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686%201.908%201.476%202.491%201.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97%202.97%200%2001-.104-.729L6.283.134%206.696%200l.996.134.42.364.62%201.414%201.002%202.229%201.555%203.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286%201.851-.559%202.903-.364%201.942h.212l.243-.242.985-1.306%201.652-2.064.73-.82.85-.904.547-.431h1.033l.76%201.129-.34%201.166-1.064%201.347-.881%201.142-1.264%201.7-.79%201.36.073.11.188-.02%202.856-.606%201.543-.28%201.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061%201.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093%201.068%202.006%201.81%202.509%202.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649%202.345%203.521.122%201.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674%207.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434%201.967-2.18%202.945-1.726%201.845-.414.164-.717-.37.067-.662.401-.589%202.388-3.036%201.44-1.882.93-1.086-.006-.158h-.055L4.132%2018.56l-1.13.146-.487-.456.061-.746.231-.243%201.908-1.312-.006.006z%22%2F%3E%3C%2Fsvg%3E");
 }
 
-html[data-dsh-ccd-style="true"] [data-turn-tail] [data-clock="end"] button > svg:only-child {
+html[data-dsh-ccd-style="true"] [data-turn-tail] [data-clock="end"] button:has(> svg:only-child) {
   box-sizing: border-box;
   width: 24px;
   min-width: 24px;
@@ -85,7 +85,7 @@ html[data-dsh-ccd-style="true"] [data-turn-tail] [data-clock="end"] button > svg
   padding: 4px;
 }
 
-html[data-dsh-ccd-style="true"] [data-turn-tail] [data-clock="end"] button > svg:only-child {
+html[data-dsh-ccd-style="true"] [data-turn-tail] [data-clock="end"] button:has(> svg:only-child) > svg {
   width: 16px;
   height: 16px;
 }
@@ -126,9 +126,39 @@ html[data-dsh-ccd-style="true"] [data-turn-tail] [data-clock="end"] button[aria-
   white-space: nowrap;
 }
 
-/* TurnUsagePanel portals to body. Its dialog keeps the host's own card now: the
-   three `:has()`-qualified rules that re-dressed it are gone (the plugin does not
-   own that portal), and only the details list below is styled. */
+/* TurnUsagePanel portals to body. Its details hook identifies this dialog
+   without touching session statistics or the host's anchored positioning. */
+html[data-dsh-ccd-style="true"] [role="dialog"]:has(> [data-turn-usage-details]) {
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 24px));
+  min-width: 0;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 14px 16px;
+  border: .5px solid var(--ccd-view-menu-border);
+  border-radius: 12px;
+  background: var(--ccd-card);
+  box-shadow: var(--ccd-view-menu-shadow);
+  backdrop-filter: none;
+  color: var(--ccd-text-secondary);
+  font: 400 12px/18px var(--ccd-font-ui);
+}
+
+html[data-dsh-ccd-style="true"] [role="dialog"]:has(> [data-turn-usage-details]) > div:first-child {
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: var(--ccd-text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+html[data-dsh-ccd-style="true"] [role="dialog"]:has(> [data-turn-usage-details]) > div[aria-hidden="true"] {
+  margin-bottom: 12px;
+  border-top-color: var(--ccd-border);
+}
 
 html[data-dsh-ccd-style="true"] [data-turn-usage-details] {
   grid-template-columns: minmax(76px, auto) minmax(0, 1fr);
@@ -186,7 +216,7 @@ html[data-dsh-ccd-style="true"] .ST7X_W_headerBlank {
   padding-bottom: 0;
 }
 
-html[data-dsh-ccd-style="true"]:not([data-ccd-has-session]) .ST7X_W_root .ST7X_W_header {
+html[data-dsh-ccd-style="true"] .ST7X_W_root:not(:has([data-conversation-session])) .ST7X_W_header {
   min-height: 50px;
 }
 
@@ -198,7 +228,7 @@ html[data-dsh-ccd-style="true"][data-platform="darwin"] .ST7X_W_header {
   -webkit-app-region: drag;
 }
 
-html[data-dsh-ccd-style="true"][data-platform="darwin"][data-ccd-has-session] .ST7X_W_root .ST7X_W_header {
+html[data-dsh-ccd-style="true"][data-platform="darwin"] .ST7X_W_root:has([data-conversation-session]) .ST7X_W_header {
   min-height: 40px;
   padding-bottom: 0;
 }
@@ -725,8 +755,10 @@ html[data-dsh-ccd-style="true"] .gKv1-q_root ._markdown_1ypvv_5:not([data-markdo
  * The checkbox sits directly in the item in a tight list and inside the item's
  * paragraph in a loose one, so both shapes are named.
  */
-/* Checklist item shapes are the host's: the two `:has()`-qualified variants this
-   sheet used to name are gone, so a task-list item keeps its native marker. */
+html[data-dsh-ccd-style="true"] .gKv1-q_root ._markdown_1ypvv_5:not([data-markdown-variant="compact"]) :is(li:has(> input[type="checkbox"]), li:has(> p:first-child > input[type="checkbox"])) {
+  list-style: none;
+  margin-top: 0;
+}
 
 html[data-dsh-ccd-style="true"] .gKv1-q_root ._markdown_1ypvv_5:not([data-markdown-variant="compact"]) input[type="checkbox"] {
   /* The host's 8px trailing margin leaves 20 device px before the label where
@@ -782,10 +814,20 @@ html[data-dsh-ccd-style="true"] .gKv1-q_root ._markdown_1ypvv_5:not([data-markdo
 }
 
 /*
- * The banner keeps the host's own row: the `:has()`-qualified strip that used to
- * re-seat its wrapper on the first code line is gone, so the wrapper stays the
- * host's sticky scroller and the card's own surface carries the row.
+ * The banner stops being a row above the code. Its wrapper is the sticky
+ * scroller that used to pin the language row to the top of a tall card; in a
+ * row it is the card's trailing control strip, seated on the first code line
+ * (31px = the `pre`'s 6px padding over the host's 19px code line), which is the
+ * whole card when the fence is one line. The host's own compact variant
+ * neutralises the same wrapper the same way.
  */
+html[data-dsh-ccd-style="true"] .gKv1-q_root ._markdown_1ypvv_5:not([data-markdown-variant="compact"]) [data-code-wrap] > :has(> [data-code-block-banner]) {
+  position: static;
+  z-index: auto;
+  display: flex;
+  align-items: center;
+  height: 31px;
+}
 
 html[data-dsh-ccd-style="true"] .gKv1-q_root ._markdown_1ypvv_5:not([data-markdown-variant="compact"]) [data-code-wrap] [data-code-block-banner] {
   width: 100%;
@@ -1195,9 +1237,9 @@ html[data-dsh-ccd-style="true"] [data-turn-tail] [data-changed-files][data-ccd-c
 }
 
 /* ChangedFiles hover comparisons are portaled under body, outside the summary.
-   The content is hidden here; the plugin's own changed-files adapter hides the
-   portal's outer surface when it appears, so no `:has()` is needed. */
-html[data-dsh-ccd-style="true"] [data-changes-hover-preview] {
+   Hide both their content and outer surface so no empty floating card remains. */
+html[data-dsh-ccd-style="true"] [data-changes-hover-preview],
+html[data-dsh-ccd-style="true"] body > div:has(> [data-changes-hover-preview]) {
   display: none;
 }
 

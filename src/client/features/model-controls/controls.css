@@ -178,7 +178,7 @@ html[data-dsh-ccd-style="true"] body[data-ds-dark-theme] .ccd-model-options butt
 .ccd-model-options .ccd-model-pin[data-pinned] { color: var(--ccd-accent); }
 .ccd-model-options .ccd-model-pin[data-pinned] svg { fill: currentColor; }
 .ccd-model-row:hover .ccd-model-pin, .ccd-model-options .ccd-model-pin:focus-visible { opacity: 1; }
-.ccd-model-row[data-ccd-has-pin] .ccd-model-name { padding-right: 24px; }
+.ccd-model-row:has(.ccd-model-pin) .ccd-model-name { padding-right: 24px; }
 .ccd-model-options .ccd-model-pin:disabled { opacity: 0; }
 .ccd-model-row:hover .ccd-model-pin:disabled { opacity: .4; }
 /*

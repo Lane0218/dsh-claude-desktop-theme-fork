@@ -61,11 +61,11 @@ html[data-dsh-ccd-style="true"] [data-ccd-navigation-history] button[data-ccd-hi
   height: 16px;
 }
 
-html[data-dsh-ccd-style="true"][data-platform="darwin"][data-ccd-nav-history] ._6Qf49G_frame[data-sidebar-collapsed] {
+html[data-dsh-ccd-style="true"][data-platform="darwin"] ._6Qf49G_frame[data-sidebar-collapsed]:has([data-ccd-navigation-history]) {
   --dsh-frame-leading-clearance: 212px;
 }
 
-html[data-dsh-ccd-style="true"][data-platform="darwin"][data-fullscreen][data-ccd-nav-history] ._6Qf49G_frame[data-sidebar-collapsed] {
+html[data-dsh-ccd-style="true"][data-platform="darwin"][data-fullscreen] ._6Qf49G_frame[data-sidebar-collapsed]:has([data-ccd-navigation-history]) {
   --dsh-frame-leading-clearance: 136px;
 }
 
@@ -86,11 +86,11 @@ html[data-dsh-ccd-style="true"][data-windows-titlebar] [data-ccd-navigation-hist
   z-index: 30;
 }
 
-html[data-dsh-ccd-style="true"][data-windows-titlebar][data-ccd-nav-history] {
+html[data-dsh-ccd-style="true"][data-windows-titlebar]:has([data-ccd-navigation-history]) {
   --ccd-windows-new-session-left: 96px;
   --dsh-windows-menu-start: 100px;
 }
 
-html[data-dsh-ccd-style="true"][data-windows-titlebar][data-ccd-nav-history][data-ccd-sidebar-collapsed] {
+html[data-dsh-ccd-style="true"][data-windows-titlebar]:has([data-sidebar-collapsed]):has([data-ccd-navigation-history]) {
   --dsh-windows-menu-start: 128px;
 }

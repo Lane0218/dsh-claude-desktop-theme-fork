@@ -21,7 +21,7 @@ html[data-dsh-ccd-style="true"] [data-conversation-content][data-ccd-session-inf
    padding. Map that range into the narrower reading column: leave 48px for
    gutters at the maximum and use half of the remaining drag distance while
    constrained by the rail. The same mapping applies before and during a drag. */
-html[data-dsh-ccd-style="true"] [data-conversation-content][data-ccd-session-info="rail"][data-ccd-width-handle] {
+html[data-dsh-ccd-style="true"] [data-conversation-content][data-ccd-session-info="rail"]:has(> [data-width-handle]) {
   --ccd-info-outer-width: var(--dsh-conversation-column-width, 936px);
   --ccd-info-native-width: var(--dsh-chat-user-width, clamp(680px, var(--ccd-info-outer-width) * .64, 920px));
   --ccd-info-native-max: calc(var(--ccd-info-outer-width) - 176px);
@@ -55,8 +55,11 @@ html[data-dsh-ccd-style="true"] [data-conversation-content][data-ccd-session-inf
   box-sizing: border-box;
 }
 
-/* Overlay views (Trajectory) pin the composer seat absolutely. That geometry is
-   the host's now: the `:has()`-qualified centring rule was removed. */
+/* Overlay views (Trajectory) pin the composer seat absolutely, which ignores
+   the scroll padding above; keep it centred on the chat column, not the rail. */
+html[data-dsh-ccd-style="true"] [data-conversation-content][data-ccd-session-info]:not([data-ccd-session-info="overlay"]) > [data-conversation-scroll]:has([data-conversation-composer-overlay]) > [data-composer-seat] {
+  right: var(--ccd-info-reserve);
+}
 
 .ccd-session-cards {
   --ccd-info-secondary: color-mix(in srgb, var(--ccd-text-secondary) 88%, var(--ccd-text));

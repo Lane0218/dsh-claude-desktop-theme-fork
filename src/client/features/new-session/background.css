@@ -1,4 +1,4 @@
-html[data-dsh-ccd-style="true"] .ST7X_W_root[data-ccd-ripples] {
+html[data-dsh-ccd-style="true"] .ST7X_W_root:has(> .ccd-hero-ripples) {
   isolation: isolate;
 }
 html[data-dsh-ccd-style="true"] .ccd-hero-ripples {

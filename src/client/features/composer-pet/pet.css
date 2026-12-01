@@ -12,14 +12,22 @@ html[data-dsh-ccd-style="true"] .ccd-pet-blank-seat {
 /* The native hero creates a z-index: 1 stacking context, below shell.overlay
  * (20), where the pet lives. Lift the open menu's context above that layer;
  * raising the menu alone cannot escape its hero ancestor. */
-html[data-dsh-ccd-style="true"] .ST7X_W_composerHero[data-ccd-menu-open] {
+html[data-dsh-ccd-style="true"] .ST7X_W_composerHero:has([data-trigger-menu]) {
   z-index: 21;
 }
 
-/* The pet hides while a submission echo or a steering note is on screen. The
-   seat's own offset is measured by `compat/pet-anchor.ts`, so the structural
-   question that used to be a root `:has()` is now a flag that module publishes. */
-html[data-dsh-ccd-style="true"][data-ccd-hero-echo] .ccd-pet-blank-seat {
+/* Hide when a row precedes Composer, except hero greeting and workspace chips.
+ * The frame-wide seat uses a root :has() query to observe the Composer stack.
+ * Selector sources: compat/host-dom.ts, composerStack/heroRoot/heroWorkspaceRow/composerRoot.
+ */
+html[data-dsh-ccd-style="true"]:has(.ST7X_W_composerStack > :not(.bocITq_root):not(.ST7X_W_heroWorkspaceRow):not(.yhfFVG_root) ~ .yhfFVG_root) .ccd-pet-blank-seat {
+  display: none;
+}
+
+/* Hide during outgoing and steering echoes in the hero phase.
+ * Source: UserStyleBubble's data-submission-echo/data-pending-steering.
+ */
+html[data-dsh-ccd-style="true"]:has([data-submission-echo], [data-pending-steering]) .ccd-pet-blank-seat {
   display: none;
 }
 
