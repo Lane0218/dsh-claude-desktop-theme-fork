@@ -1,4 +1,5 @@
 import type { Disposer } from '../contracts/ports.ts';
+import { recordsInConversation } from './mutation-scope.ts';
 import { taskForMetadata, type ScheduleDetailPort, type ScheduleTask } from './schedule-detail-port.ts';
 import { scheduleCopy } from './schedule-locales.ts';
 
@@ -187,7 +188,12 @@ export function mountScheduleDetail(document: Document, port: ScheduleDetailPort
     port.list().then(list => { if (active) { records = list; decorate(); } }, report);
   };
 
-  const observer = new MutationObserver(decorate);
+  const observer = new MutationObserver(records => {
+    // The task detail page has no Composer and no transcript; a keystroke
+    // elsewhere cannot change it.
+    if (recordsInConversation(records)) return;
+    decorate();
+  });
   observer.observe(document.body, { childList: true, subtree: true });
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   document.addEventListener('click', intercept, true);

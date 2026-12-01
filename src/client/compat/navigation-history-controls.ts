@@ -1,5 +1,6 @@
 import type { Disposer } from '../contracts/ports.ts';
 import { hostSelectors } from './host-dom.ts';
+import { recordsInConversation } from './mutation-scope.ts';
 import { createNavigationHistory, type NavigationHistoryPort } from './navigation-history.ts';
 
 /** Add only plugin-owned nodes; React's toggle and shortcut nodes stay put. */
@@ -66,6 +67,9 @@ export function mountNavigationHistory(document: Document, port: NavigationHisto
     draw();
   };
   const observer = new MutationObserver(records => {
+    // The conversation's own rendering cannot move the sidebar's nav group;
+    // skipping it keeps a keystroke from re-placing the controls.
+    if (recordsInConversation(records)) return;
     if (records.some(record => !group.contains(record.target))) place();
   });
   observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-sidebar-collapsed'] });

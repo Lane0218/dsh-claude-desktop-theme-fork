@@ -1,6 +1,6 @@
 import type { Disposer } from '../contracts/ports.ts';
 import { hostSelectors } from './host-dom.ts';
-import { recordsInTranscript } from './mutation-scope.ts';
+import { recordsInConversation } from './mutation-scope.ts';
 import type { WorkspacePickerPort } from './workspace-picker-port.ts';
 import {
   createMenuSearch, FILTERED_ATTRIBUTE, menuCopy, mountWorkspaceBranch, WORKSPACE_EXTRA_ATTRIBUTE, type BranchCache,
@@ -304,7 +304,7 @@ export function mountWorkspaceMenu(document: Document, port: WorkspacePickerPort
   try {
     document.addEventListener('pointerdown', keepTriggerToggle, true);
     tree = new MutationObserver(records => {
-      if (recordsInTranscript(records)) return;
+      if (recordsInConversation(records)) return;
       const found = document.querySelector<HTMLElement>(host.heroWorkspaceChip);
       if (found !== attached) {
         attributes?.disconnect();

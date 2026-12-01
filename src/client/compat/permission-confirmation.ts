@@ -1,5 +1,6 @@
 import type { Disposer } from '../contracts/ports.ts';
 import { hostSelectors } from './host-dom.ts';
+import { recordsInConversation } from './mutation-scope.ts';
 
 const TITLES = new Set([
   '确认启用完全权限？', '确认启用自动审查（实验）？',
@@ -38,7 +39,10 @@ export function mountPermissionConfirmation(document: Document, report: (error: 
       }
     }
   };
-  const observer = new MutationObserver(() => {
+  const observer = new MutationObserver(records => {
+    // A confirmation dialog is portalled outside the conversation; typing in
+    // the Composer cannot open, close or enable one.
+    if (recordsInConversation(records)) return;
     try { sync(); } catch (error) { report(error); }
   });
   observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });

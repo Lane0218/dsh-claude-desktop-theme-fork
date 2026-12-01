@@ -1,7 +1,7 @@
 import type { Disposer } from '../contracts/ports.ts';
 import { WORKTREE_PATH, readWorktreeResult, type WorktreeAvailability, type WorktreeResult } from '../../shared/worktree.ts';
 import { hostSelectors } from './host-dom.ts';
-import { recordsInTranscript } from './mutation-scope.ts';
+import { recordsInConversation } from './mutation-scope.ts';
 import { menuCopy } from './workspace-branch.ts';
 
 export interface WorktreePickerPort {
@@ -175,7 +175,7 @@ export function mountWorktreeChip(document: Document, port: WorktreePickerPort,
   let release: Disposer = () => {};
   try {
     release = port.subscribe(render);
-    observer = new MutationObserver(records => { if (!recordsInTranscript(records)) sync(); });
+    observer = new MutationObserver(records => { if (!recordsInConversation(records)) sync(); });
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
     sync();
     timer = setInterval(refresh, 10_000);

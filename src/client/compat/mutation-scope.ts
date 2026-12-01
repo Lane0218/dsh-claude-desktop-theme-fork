@@ -89,11 +89,18 @@ export function recordsIntroduce(records: readonly MutationRecord[], selector: s
 }
 
 /**
+ * The Composer's own surfaces. `composerCard` is the input card and
+ * `composerSeat` the column seat that also holds its status-bar dock — both are
+ * the host's own stable hooks (`host-dom.ts` pins them).
+ */
+const COMPOSER_SURFACE = `${ANCHOR.composerCard}, ${ANCHOR.composerSeat}`;
+
+/**
  * Whether every record in a batch stayed inside the transcript's chat seats.
  *
  * While a reply streams, nearly every batch is text and markup growing inside
  * one `[data-chat-flow-kind]` seat. A module that only dresses the sidebar,
- * the Composer, a menu or a dialog cannot be affected by those writes, and a
+ * the menus or a page of its own cannot be affected by those writes, and a
  * document-wide `querySelectorAll` per streamed batch is the largest cost this
  * plugin adds to the host's own rendering. Such a module returns early on
  * these batches; a seat being inserted or removed is written on its parent,
@@ -118,4 +125,58 @@ export function recordsInTranscript(records: readonly MutationRecord[]): boolean
     previous = target;
   }
   return true;
+}
+
+/**
+ * Whether every record in a batch stayed inside the Composer.
+ *
+ * Typing is the most frequent mutation on the page: the host re-renders the
+ * Composer card for every character, and the editor's own writes are produced
+ * inside that card. A module that dresses the sidebar, a header, a menu, the
+ * schedule page, the settings page or a dialog cannot be moved by any of them —
+ * yet a body-wide observer whose only exemption is the transcript would run its
+ * whole-document sync for every keystroke, and that cost grows with whatever
+ * else is on screen (an open Files tree, for instance). This is the Composer's
+ * half of the exemption {@link recordsInTranscript} states for streaming.
+ *
+ * Conservative like its sibling: an empty batch, or a target that cannot answer
+ * `closest`, is not confined, and the module looks again as it always did.
+ *
+ * @param records - the observer's batch.
+ * @returns true when the batch can be skipped by a module outside the Composer.
+ */
+export function recordsInComposer(records: readonly MutationRecord[]): boolean {
+  if (!records || records.length === 0) return false;
+  let previous: Node | null = null;
+  for (const record of records) {
+    const target = record.target;
+    // A re-render writes many records against one parent in a row.
+    if (target === previous) continue;
+    const element = target.nodeType === 1 ? target as Element : target.parentElement;
+    if (element == null || typeof element.closest !== 'function') return false;
+    if (element.closest(COMPOSER_SURFACE) === null) return false;
+    previous = target;
+  }
+  return true;
+}
+
+/**
+ * Whether a batch stayed inside the conversation's own surfaces: a transcript
+ * seat or the Composer.
+ *
+ * This is the predicate for every module that dresses something *around* the
+ * conversation — the sidebar, a header, a menu, the schedule page, settings, a
+ * dialog. Those modules have no reason to follow the conversation's own
+ * rendering, and skipping those batches is what keeps a keystroke (or a streamed
+ * token) from waking them.
+ *
+ * The answer is conservative: a batch that mixes a conversation surface with
+ * anything else is not confined, so a module still sees structural changes that
+ * move its anchor.
+ *
+ * @param records - the observer's batch.
+ * @returns true when the batch can be skipped by a module outside the conversation.
+ */
+export function recordsInConversation(records: readonly MutationRecord[]): boolean {
+  return recordsInTranscript(records) || recordsInComposer(records);
 }

@@ -1,6 +1,6 @@
 import type { Disposer } from '../contracts/ports.ts';
 import { frameScheduler } from './frame.ts';
-import { recordsInTranscript } from './mutation-scope.ts';
+import { recordsInConversation } from './mutation-scope.ts';
 import { scheduleCopy } from './schedule-locales.ts';
 export { SCHEDULE_TEMPLATES, type ScheduleTemplate } from './schedule-locales.ts';
 
@@ -279,7 +279,7 @@ export function mountSchedulePage(document: Document, report: (error: unknown) =
     for (const node of texts.keys()) if (!node.isConnected) texts.delete(node);
   };
   const frames = frameScheduler(() => { try { sync(); } catch (error) { report(error); } }, document.defaultView);
-  const observer = new MutationObserver(records => { if (!recordsInTranscript(records)) frames.schedule(); });
+  const observer = new MutationObserver(records => { if (!recordsInConversation(records)) frames.schedule(); });
   observer.observe(document.body, { childList: true, subtree: true, characterData: true });
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   try { sync(); } catch (error) { report(error); }

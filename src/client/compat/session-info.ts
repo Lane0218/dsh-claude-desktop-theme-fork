@@ -7,7 +7,7 @@ import {
 } from '../../shared/session-info.ts';
 import { frameScheduler } from './frame.ts';
 import { hostSelectors } from './host-dom.ts';
-import { recordsInTranscript } from './mutation-scope.ts';
+import { recordsInConversation } from './mutation-scope.ts';
 import { fileAddress, openView, resolveSidebarRight } from './sidebar-view.ts';
 
 const MARKER = 'data-ccd-session-info';
@@ -155,7 +155,7 @@ export function createSessionInfoPort(ctx: Context, document: Document, projecti
   const frames = frameScheduler(sync, document.defaultView);
   const schedule = () => frames.schedule();
   const observer = new MutationObserver(records => {
-    if (recordsInTranscript(records)) return;
+    if (recordsInConversation(records)) return;
     if (records.some(record => !(record.target instanceof Element && record.target.closest('[data-ccd-session-cards]')))) schedule();
   });
   observer.observe(document.body, { childList: true, subtree: true, attributes: true,

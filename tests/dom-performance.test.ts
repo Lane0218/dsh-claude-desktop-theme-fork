@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { mountSidebarActionAlignment } from '../src/client/compat/sidebar-action-alignment.ts';
+import { mountSidebarSessionIcons } from '../src/client/compat/sidebar-session-icons.ts';
 import { mountOpenTargetMode } from '../src/client/compat/open-target.ts';
-import { HOST } from '../src/client/compat/host-dom.ts';
+import { ANCHOR, HOST } from '../src/client/compat/host-dom.ts';
 
 test('sidebar alignment coalesces relevant mutations, ignores streaming and cancels pending work', () => {
   const oldMutation = globalThis.MutationObserver, oldResize = globalThis.ResizeObserver;
@@ -114,5 +115,35 @@ test('open-target restores replaced children and releases removed direct anchors
     assert.equal(anchor.getAttribute('data-ccd-open-mode'), null, 'direct anchors are released without waiting for unload');
     dispose();
     assert.deepEqual(errors, []);
+  } finally { globalThis.MutationObserver = oldMutation; }
+});
+
+test('a Composer keystroke does not run a sidebar module\'s document scan', () => {
+  const oldMutation = globalThis.MutationObserver;
+  let mutate = (_records: MutationRecord[]) => {};
+  globalThis.MutationObserver = class {
+    constructor(callback: (records: MutationRecord[]) => void) { mutate = callback; }
+    observe() {} disconnect() {}
+  } as unknown as typeof MutationObserver;
+  let queries = 0;
+  const doc = {
+    documentElement: {},
+    querySelector: () => null,
+    querySelectorAll: () => { queries++; return []; },
+  } as unknown as Document;
+  const composerSurface = `${ANCHOR.composerCard}, ${ANCHOR.composerSeat}`;
+  const card = { nodeType: 1, closest: (selector: string) => selector === composerSurface ? card : null };
+  const sidebar = { nodeType: 1, closest: () => null };
+  const typed = (target: object): MutationRecord => ({
+    type: 'characterData', target, addedNodes: [], removedNodes: [],
+  } as unknown as MutationRecord);
+  try {
+    const dispose = mountSidebarSessionIcons(doc);
+    const baseline = queries;
+    mutate([typed({ nodeType: 3, parentElement: card })]);
+    assert.equal(queries, baseline, 'typing cannot move the sidebar menu icons');
+    mutate([{ type: 'attributes', attributeName: 'class', target: sidebar, addedNodes: [], removedNodes: [] } as unknown as MutationRecord]);
+    assert.ok(queries > baseline, 'a sidebar change still reaches it');
+    dispose();
   } finally { globalThis.MutationObserver = oldMutation; }
 });

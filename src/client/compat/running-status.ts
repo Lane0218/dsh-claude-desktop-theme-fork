@@ -1,5 +1,6 @@
 import type { PersonalizationConfig } from '../../shared/config.ts';
 import type { Disposer } from '../contracts/ports.ts';
+import { recordsInConversation } from './mutation-scope.ts';
 
 export type RunningPhase = 'waiting' | 'thinking' | 'tool' | 'responding' | 'approval';
 
@@ -79,6 +80,9 @@ export function mountRunningStatus(document: Document, style: PersonalizationCon
     } catch (error) { report(error); }
   };
   const observer = new MutationObserver(records => {
+    // The running row lives in the transcript; the Composer's own rendering
+    // cannot change its phase, and re-reading it per keystroke costs a scan.
+    if (recordsInConversation(records)) return;
     // Ignore our presentation writes; clock ticks and streaming changes remain observable.
     if (pending || records.every(record => {
       const element = record.target.nodeType === 1 ? record.target as Element : record.target.parentElement;

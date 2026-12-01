@@ -1,6 +1,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { recordsInTranscript, recordsIntroduce, recordsTouch } from '../src/client/compat/mutation-scope.ts';
+import { ANCHOR } from '../src/client/compat/host-dom.ts';
+import {
+  recordsInComposer, recordsInConversation, recordsInTranscript, recordsIntroduce, recordsTouch,
+} from '../src/client/compat/mutation-scope.ts';
+
+/** The selector the module resolves the Composer's two hooks to. */
+const COMPOSER_SURFACE = `${ANCHOR.composerCard}, ${ANCHOR.composerSeat}`;
+
+/** One character typed into a surface whose `closest` answers for that surface. */
+const typed = (target: object): MutationRecord => ({
+  type: 'characterData', target, addedNodes: [], removedNodes: [],
+} as unknown as MutationRecord);
 
 /** A node as the DOM answers the questions these predicates ask of it. */
 function node(connected = true) {
@@ -113,4 +124,28 @@ test('a batch confined to chat seats is in the transcript; anything outside is n
   assert.equal(recordsInTranscript([streamed(text), attribute(sidebar)]), false);
   assert.equal(recordsInTranscript([]), false, 'an empty batch is not skipped');
   assert.equal(recordsInTranscript([attribute({})]), false, 'a target that cannot answer is not skipped');
+});
+
+test('a batch confined to the Composer is not re-read by anything outside it', () => {
+  const card = { nodeType: 1, closest: (selector: string) => selector === COMPOSER_SURFACE ? card : null };
+  const sidebar = { nodeType: 1, closest: () => null };
+  /* Typing writes text nodes; the host re-renders write on the card itself. */
+  assert.equal(recordsInComposer([typed({ nodeType: 3, parentElement: card }), typed({ nodeType: 3, parentElement: card })]), true);
+  assert.equal(recordsInComposer([typed(card), insertion(card, [])]), true);
+  assert.equal(recordsInComposer([typed({ nodeType: 3, parentElement: card }), attribute(sidebar)]), false);
+  assert.equal(recordsInComposer([typed(sidebar)]), false);
+  assert.equal(recordsInComposer([]), false, 'an empty batch is not skipped');
+  assert.equal(recordsInComposer([attribute({})]), false, 'a target that cannot answer is not skipped');
+});
+
+test('the conversation surface is the transcript seats plus the Composer', () => {
+  const card = { nodeType: 1, closest: (selector: string) => selector === COMPOSER_SURFACE ? card : null };
+  const seat = { nodeType: 1, closest: (selector: string) => selector === ANCHOR.chatFlowItem ? seat : null };
+  const sidebar = { nodeType: 1, closest: () => null };
+  assert.equal(recordsInConversation([typed({ nodeType: 3, parentElement: card })]), true);
+  assert.equal(recordsInConversation([typed({ nodeType: 3, parentElement: seat })]), true);
+  assert.equal(recordsInConversation([typed({ nodeType: 3, parentElement: sidebar })]), false);
+  assert.equal(recordsInConversation([typed({ nodeType: 3, parentElement: seat }), attribute(sidebar)]), false,
+    'a batch that also wrote outside the conversation is not confined');
+  assert.equal(recordsInConversation([]), false);
 });

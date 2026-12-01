@@ -3,7 +3,7 @@ import { hostSelectors } from './host-dom.ts';
 import { mountAccountMore } from './account-more.ts';
 import { mountAccountTheme } from './account-theme.ts';
 import { mountAccountBalance, type AccountBalanceCache } from './account-balance.ts';
-import { recordsInTranscript } from './mutation-scope.ts';
+import { recordsInConversation } from './mutation-scope.ts';
 
 /** Marks the portalled account menu for the stylesheet. */
 export const ACCOUNT_MENU_ATTRIBUTE = 'data-ccd-account-menu';
@@ -207,7 +207,7 @@ export function mountAccountMenu(
   const resize = new ResizeObserver(schedule);
   try {
     tree = new MutationObserver(records => {
-      if (recordsInTranscript(records)) return;
+      if (recordsInConversation(records)) return;
       const found = document.querySelector<HTMLElement>(host.accountTrigger);
       if (found !== attached) {
         attributes?.disconnect();

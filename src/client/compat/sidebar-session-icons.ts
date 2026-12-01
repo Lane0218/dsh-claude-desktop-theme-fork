@@ -1,6 +1,6 @@
 import type { Disposer } from '../contracts/ports.ts';
 import { hostSelectors } from './host-dom.ts';
-import { recordsInTranscript } from './mutation-scope.ts';
+import { recordsInConversation } from './mutation-scope.ts';
 
 /** Identify the two shared Claude actions; unknown/localized actions keep host art. */
 export function mountSidebarSessionIcons(document: Document): Disposer {
@@ -39,7 +39,7 @@ export function mountSidebarSessionIcons(document: Document): Disposer {
       else if (row.getAttribute(attribute) !== icon) row.setAttribute(attribute, icon);
     }
   };
-  const observer = new MutationObserver(records => { if (!recordsInTranscript(records)) sync(); });
+  const observer = new MutationObserver(records => { if (!recordsInConversation(records)) sync(); });
   observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
   sync();
   return () => {
