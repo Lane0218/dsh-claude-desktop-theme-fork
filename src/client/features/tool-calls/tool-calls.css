@@ -732,8 +732,8 @@ html[data-dsh-ccd-style="true"] [data-variant="think"] [data-disclosure-row]::af
 
 /* Keep the arrow's seat so hovering never changes the line's geometry. */
 html[data-dsh-ccd-style="true"] [data-ccd-tool-group-toggle]:is(:hover, :focus-visible) [data-ccd-tool-group-chevron],
-html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [aria-expanded]:is(:hover, :focus-visible, :has(:focus-visible))::after,
-html[data-dsh-ccd-style="true"] [data-variant="think"] [data-disclosure-row]:is(:hover, :focus-visible, :has(:focus-visible))::after {
+html[data-dsh-ccd-style="true"] [data-chat-flow-kind="tool-call"] [aria-expanded]:is(:hover, :focus-visible, :focus-within)::after,
+html[data-dsh-ccd-style="true"] [data-variant="think"] [data-disclosure-row]:is(:hover, :focus-visible, :focus-within)::after {
   opacity: 1;
 }
 

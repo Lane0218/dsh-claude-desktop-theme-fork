@@ -307,7 +307,7 @@
 }
 
 .ccd-settings-colour-plane:focus-visible,
-.ccd-settings-colour-hue:has(input:focus-visible) {
+.ccd-settings-colour-hue:focus-within {
   outline: 2px solid var(--ccd-accent, var(--dsw-alias-brand-primary));
   outline-offset: 2px;
 }

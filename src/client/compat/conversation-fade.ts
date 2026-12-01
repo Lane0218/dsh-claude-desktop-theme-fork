@@ -64,15 +64,22 @@ export function mountConversationFade(document: Document, report: (error: unknow
     const state = edgeFadeState(scroller.scrollTop, scroller.scrollHeight, scroller.clientHeight);
     toggle(scroller, FADE_TOP_ATTRIBUTE, state.top);
     toggle(scroller, FADE_BOTTOM_ATTRIBUTE, state.bottom);
-    /* The Composer is a child of the scroller, so nothing may be masked here
-       without masking it too: the stylesheet paints the stencil as two overlays
-       on the page body, and the body's own `::after` reads this property. */
+    /* The page body carries the same two flags: the sheet paints the overlay on
+       it, so it reads the state directly instead of asking a `:has()` question
+       about the scroller on every style recalculation. */
     const next = document.querySelector<HTMLElement>(host.conversationBody);
     if (next !== page) {
-      if (page !== null) page.style.removeProperty(FADE_BOTTOM_INSET_PROPERTY);
+      if (page !== null) {
+        page.style.removeProperty(FADE_BOTTOM_INSET_PROPERTY);
+        clear(page);
+      }
       page = next;
     }
-    if (page !== null) publishInset(page, composerInset(scroller, document));
+    if (page !== null) {
+      toggle(page, FADE_TOP_ATTRIBUTE, state.top);
+      toggle(page, FADE_BOTTOM_ATTRIBUTE, state.bottom);
+      publishInset(page, composerInset(scroller, document));
+    }
   };
 
   const sync = () => {
@@ -135,6 +142,7 @@ export function mountConversationFade(document: Document, report: (error: unknow
       clear(scroller);
     }
     page?.style.removeProperty(FADE_BOTTOM_INSET_PROPERTY);
+    if (page !== null) clear(page);
     scroller = null;
     page = null;
   };

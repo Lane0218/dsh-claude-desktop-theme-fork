@@ -582,11 +582,13 @@ html[data-dsh-ccd-style="true"] .ST7X_W_body::after {
   );
 }
 
-html[data-dsh-ccd-style="true"] .ST7X_W_body:has([data-conversation-scroll][data-ccd-fade-top])::before {
+/* The fade flags live on the page body as well as the scroller: the sheet reads
+   the body's own copy, so the overlay no longer needs a descendant query. */
+html[data-dsh-ccd-style="true"] .ST7X_W_body[data-ccd-fade-top]::before {
   opacity: 1;
 }
 
-html[data-dsh-ccd-style="true"] .ST7X_W_body:has([data-conversation-scroll][data-ccd-fade-bottom])::after {
+html[data-dsh-ccd-style="true"] .ST7X_W_body[data-ccd-fade-bottom]::after {
   opacity: 1;
 }
 

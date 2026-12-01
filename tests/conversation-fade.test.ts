@@ -117,12 +117,18 @@ function fixture() {
   } });
 
   const errors: unknown[] = [];
-  /* The page body carries the inset the stylesheet's bottom overlay reads. */
+  /* The page body carries the inset the stylesheet's bottom overlay reads, and
+     now the two fade flags the overlay selects on. */
   const properties = new Map<string, string>();
+  const pageAttributes = new Set<string>();
   const page = {
     isConnected: true,
     contains: () => false,
     own() {},
+    attributes: pageAttributes,
+    hasAttribute: (name: string) => pageAttributes.has(name),
+    setAttribute: (name: string) => { pageAttributes.add(name); },
+    removeAttribute: (name: string) => { pageAttributes.delete(name); },
     style: {
       getPropertyValue: (name: string) => properties.get(name) ?? '',
       setProperty: (name: string, value: string) => { properties.set(name, value); },
@@ -144,7 +150,7 @@ function fixture() {
   } as unknown as Document;
   const dispose = mountConversationFade(document, error => errors.push(error));
   return {
-    errors, dispose, windowListeners, properties,
+    errors, dispose, windowListeners, properties, pageAttributes,
     get scroller() { return scroller; },
     get options() { return options; },
     get disconnected() { return disconnected; },
@@ -172,6 +178,10 @@ test('the fade attributes follow the scroller without re-entering the observer',
   const f = fixture();
   assert.equal(f.scroller.attributes.has(FADE_TOP_ATTRIBUTE), true);
   assert.equal(f.scroller.attributes.has(FADE_BOTTOM_ATTRIBUTE), true);
+  /* The page body carries the same two flags, so the overlay selects on it
+     instead of asking a :has() question about the scroller. */
+  assert.equal(f.pageAttributes.has(FADE_TOP_ATTRIBUTE), true);
+  assert.equal(f.pageAttributes.has(FADE_BOTTOM_ATTRIBUTE), true);
   assert.ok(f.options?.childList && f.options.subtree && f.options.characterData);
   /* The module writes attributes; watching every attribute would loop. */
   assert.deepEqual(f.options?.attributeFilter, ['class', 'style']);
@@ -179,6 +189,8 @@ test('the fade attributes follow the scroller without re-entering the observer',
   f.scrollTo(0);
   assert.equal(f.scroller.attributes.has(FADE_TOP_ATTRIBUTE), false);
   assert.equal(f.scroller.attributes.has(FADE_BOTTOM_ATTRIBUTE), true);
+  assert.equal(f.pageAttributes.has(FADE_TOP_ATTRIBUTE), false);
+  assert.equal(f.pageAttributes.has(FADE_BOTTOM_ATTRIBUTE), true);
 
   f.scrollTo(600);
   assert.equal(f.scroller.attributes.has(FADE_TOP_ATTRIBUTE), true);
@@ -261,6 +273,8 @@ test('dispose releases every observer, listener and attribute', () => {
   assert.equal(f.scroller.listeners.has('scroll'), false);
   assert.equal(f.scroller.attributes.has(FADE_TOP_ATTRIBUTE), false);
   assert.equal(f.scroller.attributes.has(FADE_BOTTOM_ATTRIBUTE), false);
+  assert.equal(f.pageAttributes.has(FADE_TOP_ATTRIBUTE), false);
+  assert.equal(f.pageAttributes.has(FADE_BOTTOM_ATTRIBUTE), false);
   assert.equal(f.properties.has(FADE_BOTTOM_INSET_PROPERTY), false);
 });
 

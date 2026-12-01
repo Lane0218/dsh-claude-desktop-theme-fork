@@ -350,7 +350,7 @@ html[data-dsh-ccd-style="true"] ._3WPZCG_root:not(._3WPZCG_collapsed) ._3WPZCG_p
   transform: translateY(-50%);
 }
 
-html[data-dsh-ccd-style="true"] ._3WPZCG_root:not(._3WPZCG_collapsed) ._3WPZCG_panelEntry:is(:hover, :has(:focus-visible)) {
+html[data-dsh-ccd-style="true"] ._3WPZCG_root:not(._3WPZCG_collapsed) ._3WPZCG_panelEntry:is(:hover, :focus-within) {
   background: var(--ccd-hover);
 }
 
@@ -671,7 +671,7 @@ html[data-dsh-ccd-style="true"] .jJkEga_projectRow .jJkEga_chevron:has(.jJkEga_a
    (a touch screen) an expanded row would lose its state mark for good, so the
    mark stays up in both states there — the state this plugin shipped before. */
 @media (hover: hover) {
-  html[data-dsh-ccd-style="true"] .jJkEga_projectRow:has(.jJkEga_arrowOpen):not(:hover):not(:has(:focus-visible)):not(.jJkEga_menuOpen) .jJkEga_chevron {
+  html[data-dsh-ccd-style="true"] .jJkEga_projectRow:has(.jJkEga_arrowOpen):not(:hover):not(:focus-within):not(.jJkEga_menuOpen) .jJkEga_chevron {
     visibility: hidden;
   }
 }
