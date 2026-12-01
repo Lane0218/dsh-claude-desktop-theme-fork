@@ -74,8 +74,30 @@ function markersFor(document: Document): readonly Marker[] {
     { subject: host.permissionSelectTrigger, probe: '[class*="_triggerIcon"]', attribute: 'data-ccd-has-trigger-icon' },
     /* The conversation column reserves its width handle as a direct child. */
     { subject: host.conversationBody, probe: '[data-width-handle]', attribute: 'data-ccd-width-handle', direct: true },
+    { subject: '[data-conversation-content]', probe: '[data-width-handle]', attribute: 'data-ccd-width-handle', direct: true },
+    /* Header chrome the plugin itself inserts. */
+    { subject: host.conversationHeader, probe: '[data-ccd-session-title]', attribute: 'data-ccd-session-title' },
+    { subject: host.headerCorner, probe: '.ccd-blank-header-actions', attribute: 'data-ccd-blank-actions' },
+    /* A model menu row keeps room for its pin. */
+    { subject: '.ccd-model-row', probe: '.ccd-model-pin', attribute: 'data-ccd-has-pin' },
+    /* Hero ripples sit directly inside the conversation root. */
+    { subject: host.conversationRoot, probe: '.ccd-hero-ripples', attribute: 'data-ccd-ripples', direct: true },
   ];
 }
+
+/** Document-level facts: one query each, never a per-subject scan. */
+const ROOT_RULES: ReadonlyArray<{ readonly attribute: string; readonly probe: string; readonly value?: string }> = [
+  /* A Session is open: the conversation header takes its session layout. */
+  { attribute: 'data-ccd-has-session', probe: '[data-conversation-session]' },
+  /* The blank session is the hero page, which the sidebar marks as current. */
+  { attribute: 'data-ccd-phase', probe: '.ST7X_W_root[data-phase="hero"]', value: 'hero' },
+  /* The navigation history group is mounted (desktop hosts only). */
+  { attribute: 'data-ccd-nav-history', probe: '[data-ccd-navigation-history]' },
+  /* An outgoing or steering echo is on screen: the pet steps aside. */
+  { attribute: 'data-ccd-hero-echo', probe: '[data-submission-echo], [data-pending-steering]' },
+  /* The sidebar's track is collapsed to zero width. */
+  { attribute: 'data-ccd-sidebar-collapsed', probe: '[data-sidebar-collapsed]' },
+];
 
 /** Publish the structural facts the Composer sheet selects on. */
 export function mountStateMarkers(document: Document, report: (error: unknown) => void): Disposer {
@@ -104,6 +126,10 @@ export function mountStateMarkers(document: Document, report: (error: unknown) =
         write(subject, rule.attribute, (rule.negate ? !present : present) ? (rule.value ?? '') : null);
       }
     }
+    const root = document.documentElement;
+    for (const rule of ROOT_RULES) {
+      write(root, rule.attribute, document.querySelector(rule.probe) === null ? null : (rule.value ?? ''));
+    }
   }
 
   /* One pass per settle: typing and streaming both move these facts, but neither
@@ -130,5 +156,6 @@ export function mountStateMarkers(document: Document, report: (error: unknown) =
     for (const rule of rules) {
       for (const node of document.querySelectorAll<HTMLElement>(rule.subject)) node.removeAttribute(rule.attribute);
     }
+    for (const rule of ROOT_RULES) document.documentElement.removeAttribute(rule.attribute);
   };
 }

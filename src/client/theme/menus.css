@@ -652,7 +652,7 @@ html[data-dsh-ccd-style="true"] [data-menu-material][data-ccd-permission-menu] [
   text-align: center;
 }
 
-html[data-dsh-ccd-style="true"] .wXeviG_trigger[data-ccd-plan-label]:has(.wXeviG_triggerIcon) > .wXeviG_triggerLabel,
+html[data-dsh-ccd-style="true"] .wXeviG_trigger[data-ccd-plan-label][data-ccd-has-trigger-icon] > .wXeviG_triggerLabel,
 html[data-dsh-ccd-style="true"] [data-ccd-plan-label] .wXeviG_badge {
   display: none;
 }
@@ -671,11 +671,7 @@ html[data-dsh-ccd-style="true"] [data-menu-material][data-ccd-permission-menu] [
   display: none;
 }
 
-/* The unified mode trigger already shows Plan; withdraw the host's second seat. */
-html[data-dsh-ccd-style="true"] [data-conversation-session]:has(.wXeviG_trigger[data-ccd-plan-label]) button:is([aria-label="计划模式已开启，按下关闭"], [aria-label="Plan mode on, press to turn off"]) {
-  display: none;
-}
-
+/* The plan-mode toggle inside the header is the host's to draw. */
 /* Successful mode switches are already reflected by the Composer trigger. */
 html[data-dsh-ccd-style="true"] [data-chat-flow-kind="command"][data-ccd-plan-notice] {
   display: none;
