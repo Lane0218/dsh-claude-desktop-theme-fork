@@ -22,6 +22,7 @@ import { mountCommandMenuDetails } from './compat/command-menu-details.ts';
 import { mountEmptyGroups } from './compat/empty-groups.ts';
 import { watchHostBuild } from './compat/host-builds.ts';
 import { mountComposerStats } from './compat/stats-values.ts';
+import { mountStateMarkers } from './compat/state-markers.ts';
 import { mountHeroChips } from './compat/hero-chips.ts';
 import { mountComposerPlaceholder } from './compat/composer-placeholder.ts';
 import { mountComposerStatusOrder } from './compat/composer-status-order.ts';
@@ -156,6 +157,10 @@ export function apply(ctx: Context): void {
           error => logger.error('composer: statistics readout observer failed', error),
           next.features['composer-stats'],
         ));
+        /* The Composer sheet selects on structural facts (rail, send pair, voice
+           capture, ring seat) that the plugin publishes as attributes instead of
+           asking `:has()` inside every style recalculation. */
+        scope.add(mountStateMarkers(document, error => logger.error('composer: state markers failed', error)));
         /* The hero row's two chips are one family: the workspace picker's chip
            takes the preset seat's own width, so both read the same length and
            the mode's label is never the one that gets cut. Unconditional like

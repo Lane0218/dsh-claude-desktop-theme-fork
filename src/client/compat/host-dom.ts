@@ -266,6 +266,13 @@ export const HOST = Object.freeze({
   composerRow: '.yhfFVG_row',
   composerTools: '.yhfFVG_tools',
   composerDock: '.yhfFVG_dock',
+  /** InputBar.module.css: the activity seat and its expanded state, which the
+      Composer sheet positions over the status row. */
+  composerActivity: '.yhfFVG_activity',
+  composerActivityExpanded: '.yhfFVG_activityExpanded',
+  /** ConversationRoot.module.css: the hero-phase Composer column, which owns the
+      workspace chip row and the model menu's stacking context. */
+  composerHero: '.ST7X_W_composerHero',
   composerTrailing: '.yhfFVG_trailing',
   /** The draft-image rail the `ui-attachment` plugin renders into the card,
       above the input panel (composer.css merges it into the input surface). */

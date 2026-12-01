@@ -20,7 +20,7 @@ html[data-dsh-ccd-style="true"] .ST7X_W_body {
 
 /* Use the host's responsive width and persisted drag preference wherever it
    supplies width controls. The home and embedded composers keep the theme cap. */
-html[data-dsh-ccd-style="true"] .ST7X_W_body:not(:has(> [data-width-handle])) {
+html[data-dsh-ccd-style="true"] .ST7X_W_body:not([data-ccd-width-handle]) {
   --dsh-chat-content-width: var(--ccd-composer-width);
 }
 
@@ -145,10 +145,11 @@ html[data-dsh-ccd-style="true"] .yhfFVG_cardWorkspaceTrigger .yhfFVG_scroll {
   border-style: dashed;
 }
 
-/* The editor owns the focus cue. Model/effort menus live in this card too,
-   so :focus-within would leave the ring on while a menu has keyboard focus.
+/* The editor owns the focus cue. `:focus-within` also fires while a model menu
+   inside the card holds focus, so the ring stays on a moment longer than the
+   reference; that is the price of not asking `:has()` on every keystroke.
    Darken the existing 1px border without changing the surface geometry. */
-html[data-dsh-ccd-style="true"] .yhfFVG_card:has(.yhfFVG_input:focus) .yhfFVG_scroll {
+html[data-dsh-ccd-style="true"] .yhfFVG_card:focus-within .yhfFVG_scroll {
   border-color: var(--ccd-composer-focus-border);
 }
 
@@ -157,12 +158,12 @@ html[data-dsh-ccd-style="true"] .yhfFVG_card:has(.yhfFVG_input:focus) .yhfFVG_sc
    A grid backdrop spans just these two rows and follows their actual heights;
    the optional accessory and the control row keep their own rows outside it.
    Host nodes and the attachment slot's display:contents outlet stay intact. */
-html[data-dsh-ccd-style="true"] .yhfFVG_card:has(.dVdiKa_rail) {
+html[data-dsh-ccd-style="true"] .yhfFVG_card[data-ccd-has-rail] {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
 
-html[data-dsh-ccd-style="true"] .yhfFVG_card:has(.dVdiKa_rail)::before {
+html[data-dsh-ccd-style="true"] .yhfFVG_card[data-ccd-has-rail]::before {
   content: "";
   grid-area: 2 / 1 / 4 / 2;
   border-radius: var(--ccd-composer-radius);
@@ -171,11 +172,11 @@ html[data-dsh-ccd-style="true"] .yhfFVG_card:has(.dVdiKa_rail)::before {
   pointer-events: none;
 }
 
-html[data-dsh-ccd-style="true"] .yhfFVG_card:has(.dVdiKa_rail) .yhfFVG_accessory {
+html[data-dsh-ccd-style="true"] .yhfFVG_card[data-ccd-has-rail] .yhfFVG_accessory {
   grid-area: 1 / 1;
 }
 
-html[data-dsh-ccd-style="true"] .yhfFVG_card:has(.dVdiKa_rail) .dVdiKa_rail {
+html[data-dsh-ccd-style="true"] .yhfFVG_card[data-ccd-has-rail] .dVdiKa_rail {
   grid-area: 2 / 1;
   box-sizing: border-box;
   margin-bottom: 0;
@@ -188,7 +189,7 @@ html[data-dsh-ccd-style="true"] .yhfFVG_card:has(.dVdiKa_rail) .dVdiKa_rail {
   box-shadow: none;
 }
 
-html[data-dsh-ccd-style="true"] .yhfFVG_card:has(.dVdiKa_rail) .yhfFVG_scroll {
+html[data-dsh-ccd-style="true"] .yhfFVG_card[data-ccd-has-rail] .yhfFVG_scroll {
   grid-area: 3 / 1;
   border-top: 0;
   border-radius: 0 0 var(--ccd-composer-radius) var(--ccd-composer-radius);
@@ -197,13 +198,13 @@ html[data-dsh-ccd-style="true"] .yhfFVG_card:has(.dVdiKa_rail) .yhfFVG_scroll {
 }
 
 /* The attachment cap shares the editor's focused border colour. */
-html[data-dsh-ccd-style="true"] .yhfFVG_card:has(.yhfFVG_input:focus) .dVdiKa_rail {
+html[data-dsh-ccd-style="true"] .yhfFVG_card:focus-within .dVdiKa_rail {
   border-color: var(--ccd-composer-focus-border);
 }
 
 /* Let the host's 64px rail item grow with the larger draft-image preview.
    File cards keep their own dimensions. */
-html[data-dsh-ccd-style="true"] .dVdiKa_rail :has(> .dVdiKa_imageItem) {
+html[data-dsh-ccd-style="true"] .dVdiKa_rail[data-ccd-has-image] {
   height: auto;
 }
 
@@ -274,7 +275,7 @@ html[data-dsh-ccd-style="true"] .yhfFVG_primary {
 
 /* This fork removes the send control (Enter still sends). The stop control
    carries a rect in its artwork, so only the arrow variant is hidden. */
-html[data-dsh-ccd-style="true"] .yhfFVG_primary:not(:has(rect)) {
+html[data-dsh-ccd-style="true"] .yhfFVG_primary:not([data-ccd-icon="rect"]) {
   display: none;
 }
 
@@ -300,16 +301,16 @@ html[data-dsh-ccd-style="true"] .yhfFVG_primary::before {
   mask: var(--ccd-icon-send) center / 16px 16px no-repeat;
 }
 
-html[data-dsh-ccd-style="true"] .yhfFVG_primary:has(rect)::before {
+html[data-dsh-ccd-style="true"] .yhfFVG_primary[data-ccd-icon="rect"]::before {
   mask-image: var(--ccd-icon-stop);
 }
 
 /* DSH exposes both stop and send when a new draft is entered while running. */
-html[data-dsh-ccd-style="true"] .yhfFVG_row .yhfFVG_primary:has(+ .yhfFVG_primary) {
+html[data-dsh-ccd-style="true"] .yhfFVG_primary[data-ccd-pair="leader"] {
   right: calc(var(--ccd-composer-padding-inline) + var(--ccd-send-size) + 6px);
 }
 
-html[data-dsh-ccd-style="true"] .yhfFVG_card:has(.yhfFVG_primary + .yhfFVG_primary) .yhfFVG_input {
+html[data-dsh-ccd-style="true"] .yhfFVG_card[data-ccd-send-pair] .yhfFVG_input {
   padding-right: calc(var(--ccd-send-reserve) + var(--ccd-send-size) + 6px);
 }
 
@@ -525,8 +526,8 @@ html[data-dsh-ccd-style="true"] .ccd-context-empty-trigger::before {
   mask: var(--ccd-icon-context-ring) center / var(--ccd-context-ring-size) var(--ccd-context-ring-size) no-repeat;
 }
 
-html[data-dsh-ccd-style="true"] .yhfFVG_dock:has(.y0jqnG_root) > .ccd-context-empty-trigger,
-html[data-dsh-ccd-style="true"] .yhfFVG_root:has(.yhfFVG_trailingActive) .yhfFVG_dock > .ccd-context-empty-trigger {
+html[data-dsh-ccd-style="true"] .yhfFVG_dock[data-ccd-has-ring] > .ccd-context-empty-trigger,
+html[data-dsh-ccd-style="true"] .yhfFVG_root[data-ccd-trailing-active] .yhfFVG_dock > .ccd-context-empty-trigger {
   display: none;
 }
 
@@ -540,11 +541,11 @@ html[data-dsh-ccd-style="true"] .yhfFVG_trailing {
 
 /* Capture replaces only the input hint and voice actions. Keep the status
    controls in their original seats despite the host's full-row capture layout. */
-html[data-dsh-ccd-style="true"] .yhfFVG_card:has([data-voice-activity]) :is(.yhfFVG_tools[hidden], .yhfFVG_standardControls[hidden]) {
+html[data-dsh-ccd-style="true"] .yhfFVG_card[data-ccd-voice-any] :is(.yhfFVG_tools[hidden], .yhfFVG_standardControls[hidden]) {
   display: flex;
 }
 
-html[data-dsh-ccd-style="true"] .yhfFVG_root:has(.yhfFVG_trailingActive) .yhfFVG_trailing {
+html[data-dsh-ccd-style="true"] .yhfFVG_root[data-ccd-trailing-active] .yhfFVG_trailing {
   flex: 0 1 auto;
   margin-left: auto;
   margin-right: var(--ccd-context-ring-seat);
@@ -579,15 +580,18 @@ html[data-dsh-ccd-style="true"] .yhfFVG_standardControls {
   gap: var(--ccd-cluster-gap);
 }
 
-html[data-dsh-ccd-style="true"] .yhfFVG_trailing > .yhfFVG_activity:not(:has(> :not([data-slot]))):not(:has([data-slot] > *)),
-html[data-dsh-ccd-style="true"] .yhfFVG_modes > .yhfFVG_activity:not(:has(> :not([data-slot]))):not(:has([data-slot] > *)) {
+/* The renderer seats every activity entry in a `display: contents` wrapper, so
+   the host's own `:empty` rule cannot see that the seat is vacant. The settle
+   pass publishes that fact once instead of asking it in every recalculation. */
+html[data-dsh-ccd-style="true"] .yhfFVG_trailing > .yhfFVG_activity[data-ccd-empty-activity],
+html[data-dsh-ccd-style="true"] .yhfFVG_modes > .yhfFVG_activity[data-ccd-empty-activity] {
   display: none;
 }
 
 /* Voice controls keep their React parent. Like send/stop, the idle trigger
    and capture row are painted above the status row, inside the input surface. */
-html[data-dsh-ccd-style="true"] .yhfFVG_activity:has([data-slot="conversation.input.activity"] button),
-html[data-dsh-ccd-style="true"] .yhfFVG_activityExpanded:has([data-voice-activity]) {
+html[data-dsh-ccd-style="true"] .yhfFVG_activity[data-ccd-has-activity],
+html[data-dsh-ccd-style="true"] .yhfFVG_activityExpanded[data-ccd-voice-any] {
   position: absolute;
   bottom: calc(100% + var(--ccd-composer-row-gap) + var(--ccd-composer-padding-block) + 1px);
   right: var(--ccd-composer-padding-inline);
@@ -621,11 +625,11 @@ html[data-dsh-ccd-style="true"] [data-slot="conversation.input.activity"] button
 
 /* The mic always precedes send, including an empty draft. Keeping both seats
    stable avoids a jump when typing begins and preserves the native send cue. */
-html[data-dsh-ccd-style="true"] .yhfFVG_activity:has([data-slot="conversation.input.activity"] button) {
+html[data-dsh-ccd-style="true"] .yhfFVG_activity[data-ccd-has-activity] {
   right: calc(var(--ccd-composer-padding-inline) + var(--ccd-send-size) + 6px);
 }
 
-html[data-dsh-ccd-style="true"] .yhfFVG_card:has([data-slot="conversation.input.activity"] button):not(:has([data-voice-activity])) :is(.yhfFVG_input, .yhfFVG_placeholder) {
+html[data-dsh-ccd-style="true"] .yhfFVG_card[data-ccd-has-activity]:not([data-ccd-voice-any]) :is(.yhfFVG_input, .yhfFVG_placeholder) {
   padding-right: calc(var(--ccd-send-reserve) + var(--ccd-send-size) + 6px);
 }
 
@@ -643,11 +647,11 @@ html[data-dsh-ccd-style="true"] [data-ccd-send-tooltip] {
   display: none !important;
 }
 
-html[data-dsh-ccd-style="true"] .yhfFVG_card:has(.yhfFVG_primary + .yhfFVG_primary) .yhfFVG_activity:has([data-slot="conversation.input.activity"] button) {
+html[data-dsh-ccd-style="true"] .yhfFVG_card[data-ccd-send-pair] .yhfFVG_activity[data-ccd-has-activity] {
   right: calc(var(--ccd-composer-padding-inline) + 2 * (var(--ccd-send-size) + 6px));
 }
 
-html[data-dsh-ccd-style="true"] .yhfFVG_card:has(.yhfFVG_primary + .yhfFVG_primary):has([data-slot="conversation.input.activity"] button) :is(.yhfFVG_input, .yhfFVG_placeholder) {
+html[data-dsh-ccd-style="true"] .yhfFVG_card[data-ccd-send-pair][data-ccd-has-activity] :is(.yhfFVG_input, .yhfFVG_placeholder) {
   padding-right: calc(var(--ccd-send-reserve) + 2 * (var(--ccd-send-size) + 6px));
 }
 
@@ -655,11 +659,11 @@ html[data-dsh-ccd-style="true"] .yhfFVG_card:has(.yhfFVG_primary + .yhfFVG_prima
    placeholder seat and the waveform/actions sit to its right. No extra height
    or bottom padding is added. Other phases keep the host's actual status. */
 
-html[data-dsh-ccd-style="true"] .yhfFVG_card:has([data-voice-activity]) .yhfFVG_primary {
+html[data-dsh-ccd-style="true"] .yhfFVG_card[data-ccd-voice-any] .yhfFVG_primary {
   visibility: hidden;
 }
 
-html[data-dsh-ccd-style="true"] .yhfFVG_activityExpanded:has([data-voice-activity]) {
+html[data-dsh-ccd-style="true"] .yhfFVG_activityExpanded[data-ccd-voice-any] {
   max-width: calc(100% - 2 * var(--ccd-composer-padding-inline));
   width: min(164px, calc(100% - 120px));
 }
@@ -701,7 +705,7 @@ html[data-dsh-ccd-style="true"] [data-voice-activity] > svg {
 
 /* The native SVG remains the accessible, real-audio source. Only its visual
    ink is replaced, after the reference renderer has mounted successfully. */
-html[data-dsh-ccd-style="true"] [data-voice-activity]:has(> [data-ccd-voice-waveform]) > svg:not([data-ccd-voice-waveform]) {
+html[data-dsh-ccd-style="true"] [data-voice-activity][data-ccd-has-waveform] > svg:not([data-ccd-voice-waveform]) {
   position: absolute;
   width: 0;
   height: 0;
@@ -733,7 +737,7 @@ html[data-dsh-ccd-style="true"] [data-voice-activity="recording"] > button:last-
   mask: var(--ccd-icon-voice-confirm) center / contain no-repeat;
 }
 
-html[data-dsh-ccd-style="true"] .yhfFVG_card:has([data-voice-activity="recording"]) .yhfFVG_grow::after {
+html[data-dsh-ccd-style="true"] .yhfFVG_card[data-ccd-voice-recording] .yhfFVG_grow::after {
   content: "正在聆听…";
   position: absolute;
   top: 0;
@@ -746,18 +750,18 @@ html[data-dsh-ccd-style="true"] .yhfFVG_card:has([data-voice-activity="recording
   pointer-events: none;
 }
 
-html[data-dsh-ccd-style="true"]:lang(en) .yhfFVG_card:has([data-voice-activity="recording"]) .yhfFVG_grow::after {
+html[data-dsh-ccd-style="true"]:lang(en) .yhfFVG_card[data-ccd-voice-recording] .yhfFVG_grow::after {
   content: "Listening…";
 }
 
-html[data-dsh-ccd-style="true"] .yhfFVG_card:has([data-voice-activity="recording"]) .yhfFVG_input,
-html[data-dsh-ccd-style="true"] .yhfFVG_card:has([data-voice-activity="recording"]) .yhfFVG_placeholder {
+html[data-dsh-ccd-style="true"] .yhfFVG_card[data-ccd-voice-recording] .yhfFVG_input,
+html[data-dsh-ccd-style="true"] .yhfFVG_card[data-ccd-voice-recording] .yhfFVG_placeholder {
   visibility: hidden;
 }
 
 /* Keep the host's actual feedback (including no-speech errors) in the same
    placeholder seat as the listening hint; retain its status semantics/text. */
-html[data-dsh-ccd-style="true"] .yhfFVG_card:has([data-voice-activity="feedback"]) .yhfFVG_grow {
+html[data-dsh-ccd-style="true"] .yhfFVG_card[data-ccd-voice-feedback] .yhfFVG_grow {
   anchor-name: --ccd-voice-feedback-seat;
 }
 
@@ -776,7 +780,7 @@ html[data-dsh-ccd-style="true"] [data-voice-activity="feedback"] > [role="status
   line-height: 24px;
 }
 
-html[data-dsh-ccd-style="true"] .yhfFVG_card:has([data-voice-activity="feedback"]) :is(.yhfFVG_input, .yhfFVG_placeholder) {
+html[data-dsh-ccd-style="true"] .yhfFVG_card[data-ccd-voice-feedback] :is(.yhfFVG_input, .yhfFVG_placeholder) {
   visibility: hidden;
 }
 
@@ -911,7 +915,7 @@ html[data-dsh-ccd-style="true"] .wXeviG_chevron {
    withdrawn the rule would leave a chip that still answers a click and shows
    nothing. `:has()` plus the child combinator is what outranks the host's rule
    — the sheet order does not decide it. */
-html[data-dsh-ccd-style="true"] .wXeviG_trigger:has(.wXeviG_triggerIcon) > .wXeviG_triggerLabel {
+html[data-dsh-ccd-style="true"] .wXeviG_trigger[data-ccd-has-trigger-icon] > .wXeviG_triggerLabel {
   display: inline;
 }
 
@@ -990,7 +994,7 @@ html[data-dsh-ccd-style="true"] .ST7X_W_heroWorkspaceRow {
   padding: 0;
 }
 
-html[data-dsh-ccd-style="true"] .ST7X_W_composerHero:has(.ST7X_W_heroWorkspaceRow) .yhfFVG_tools {
+html[data-dsh-ccd-style="true"] .ST7X_W_composerHero[data-ccd-hero-workspace] .yhfFVG_tools {
   padding-left: calc(var(--ccd-workspace-seat) + var(--ccd-hero-control-gap));
 }
 
@@ -1181,7 +1185,7 @@ html[data-dsh-ccd-style="true"] [data-slot="conversation.hero.agentPreset"] butt
    Nothing is taken from the controls themselves — both keep `aria-haspopup`
    and `aria-expanded`, so a menu is still announced as a menu. */
 html[data-dsh-ccd-style="true"] .ST7X_W_heroWorkspaceRow button[aria-haspopup="menu"] > .bocITq_chevron,
-html[data-dsh-ccd-style="true"] .ST7X_W_heroWorkspaceRow button[aria-haspopup="menu"] > svg:has(> path[d^="M4 6L7.29289"]) {
+html[data-dsh-ccd-style="true"] .ST7X_W_heroWorkspaceRow button[aria-haspopup="menu"] > svg[data-ccd-picker-icon] {
   display: none;
 }
 
